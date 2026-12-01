@@ -389,6 +389,13 @@ class CfgVehicles {
 					class Both { name = "$STR_ROOT_CYBERWARFARE_3DEN_REGISTER_BOTH"; value = 2; };
 				};
 			};
+			class ROOT_CYBERWARFARE_3DEN_DOORS_NAME: Edit {
+				property = "ROOT_CYBERWARFARE_3DEN_DOORS_NAME";
+				displayName = "$STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME";
+				tooltip = "$STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_DESC";
+				typeName = "STRING";
+				defaultValue = """""";
+			};
 			class ROOT_CYBERWARFARE_3DEN_DOORS_STARTSTATE: Combo {
 				property = "ROOT_CYBERWARFARE_3DEN_DOORS_STARTSTATE";
 				displayName = "$STR_ROOT_CYBERWARFARE_DOOR_START_STATE";
@@ -496,6 +503,13 @@ class CfgVehicles {
 					class Area { name = "$STR_ROOT_CYBERWARFARE_3DEN_REGISTER_AREA"; value = 1; };
 					class Both { name = "$STR_ROOT_CYBERWARFARE_3DEN_REGISTER_BOTH"; value = 2; };
 				};
+			};
+			class ROOT_CYBERWARFARE_3DEN_LIGHTS_NAME: Edit {
+				property = "ROOT_CYBERWARFARE_3DEN_LIGHTS_NAME";
+				displayName = "$STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME";
+				tooltip = "$STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_DESC";
+				typeName = "STRING";
+				defaultValue = """""";
 			};
 			class ROOT_CYBERWARFARE_3DEN_LIGHTS_PUBLIC: Checkbox {
 				property = "ROOT_CYBERWARFARE_3DEN_LIGHTS_PUBLIC";

@@ -64,5 +64,5 @@ if (_execUserId > 0) then {
     } else {
         format [localize "STR_ROOT_CYBERWARFARE_IDENTIFIER_ASSIGNED", _assigned joinString ", ", [localize "STR_ROOT_CYBERWARFARE_IDENTIFIER_ALIAS", localize "STR_ROOT_CYBERWARFARE_IDENTIFIER_CREDENTIAL"] select _grantsAccess]
     };
-    [_message] remoteExec ["systemChat", _execUserId];
+    [_message, _execUserId] call FUNC(notifyStaff);
 };

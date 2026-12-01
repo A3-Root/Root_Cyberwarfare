@@ -63,7 +63,7 @@ private _devicesOfType = _allDevices param [_deviceType - 1, []];
 if ((_devicesOfType findIf {(_x select 0) == _deviceId}) < 0) exitWith {
     DEBUG_LOG_2("setDeviceAccessMain: device %1/%2 is not registered",_deviceType,_deviceId);
     if (_execUserId > 0) then {
-        [localize "STR_ROOT_CYBERWARFARE_LINKS_NO_DEVICES"] remoteExec ["systemChat", _execUserId];
+        [localize "STR_ROOT_CYBERWARFARE_LINKS_NO_DEVICES", _execUserId] call FUNC(notifyStaff);
     };
     false
 };
@@ -150,7 +150,7 @@ call FUNC(syncDeviceData);
 DEBUG_LOG_3("setDeviceAccessMain: device %1/%2 set to mode %3",_deviceType,_deviceId,_accessMode);
 
 if (_execUserId > 0) then {
-    [format [localize "STR_ROOT_CYBERWARFARE_ACCESS_DEVICE_UPDATED", _deviceId, count _identifiers]] remoteExec ["systemChat", _execUserId];
+    [format [localize "STR_ROOT_CYBERWARFARE_ACCESS_DEVICE_UPDATED", _deviceId, count _identifiers], _execUserId] call FUNC(notifyStaff);
 };
 
 true

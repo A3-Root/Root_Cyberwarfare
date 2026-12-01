@@ -153,7 +153,7 @@ if (_isRadiusMode) then {
     missionNamespace setVariable ["ROOT_CYBERWARFARE_VEHICLE_INDEX", _index, true];
 
     private _totalCount = _vehicleCount + _droneCount;
-    [format ["Root Cyber Warfare: Radius Mode - Added %1 vehicles and %2 drones (Total: %3 objects)", _vehicleCount, _droneCount, _totalCount]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: Radius Mode - Added %1 vehicles and %2 drones (Total: %3 objects)", _vehicleCount, _droneCount, _totalCount], _execUserId] call FUNC(notifyStaff);
 
 } else {
     if (_isDroneCall) then {
@@ -199,7 +199,7 @@ call Root_fnc_syncDeviceData;
             _targetObject setVariable ["ROOT_CYBERWARFARE_ALLOW_LOCATION", true, true];
         };
 
-        [format ["Root Cyber Warfare: Drone (%2) Added! ID: %1. %3.", _deviceId, _displayName, _availabilityText]] remoteExec ["systemChat", _execUserId];
+        [format ["Root Cyber Warfare: Drone (%2) Added! ID: %1. %3.", _deviceId, _displayName, _availabilityText], _execUserId] call FUNC(notifyStaff);
 
     } else {
         // Vehicle: continue with normal vehicle registration
@@ -320,6 +320,6 @@ call Root_fnc_syncDeviceData;
             _featureString = (_featureString select [0, (count _featureString) - 2]) + " ";
         };
 
-        [format ["Root Cyber Warfare: Vehicle (%1) of type (%2) added (ID: %3) with hackable %4. %5.", _vehicleName, _vehicleDisplayName, _deviceId, _featureString, _availabilityText]] remoteExec ["systemChat", _execUserId];
+        [format ["Root Cyber Warfare: Vehicle (%1) of type (%2) added (ID: %3) with hackable %4. %5.", _vehicleName, _vehicleDisplayName, _deviceId, _featureString, _availabilityText], _execUserId] call FUNC(notifyStaff);
     };
 };

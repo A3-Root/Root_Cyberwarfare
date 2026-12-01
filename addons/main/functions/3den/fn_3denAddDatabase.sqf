@@ -81,10 +81,8 @@ private _laptops = _syncedObjects select {
 
 		[_fileObject, _fileName, _fileSize, _fileContent, _execUserId, _linkedComputers, _executionCode, _availableToFutureLaptops, _isEncrypted, _encryptionAlgorithm, _encryptionKey, _encryptionOptions, _requestedId, _accessMode, _virtualSize] call FUNC(addDatabaseZeusMain);
 
-		// Notify admins of success
-		if (serverCommandAvailable "#kick") then {
-			systemChat "[ROOT Cyberwarfare] Add Hackable File module initialized successfully";
-		};
+		// Notify Zeus and admins
+		["[ROOT Cyberwarfare] Add Hackable File module initialized successfully", 0] call FUNC(notifyStaff);
 
 		// Note: Don't delete the logic module - it's used to store the file data
 	},

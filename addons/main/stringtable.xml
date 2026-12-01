@@ -1659,6 +1659,12 @@
             <English>Disconnect from Power Source</English>
             <Chinesesimp>断开电源</Chinesesimp>
         </Key>
+        <Key ID="STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME">
+            <English>Display Name</English>
+        </Key>
+        <Key ID="STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_DESC">
+            <English>Name shown in the terminal and desktop. Empty uses the object's default name.</English>
+        </Key>
         <Key ID="STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_FOR_THIS_VEHICLE_IN_THE_HACKING_TERMINAL">
             <English>Display name for this vehicle in the hacking terminal</English>
             <Chinesesimp>此载具在入侵终端中显示的名称</Chinesesimp>

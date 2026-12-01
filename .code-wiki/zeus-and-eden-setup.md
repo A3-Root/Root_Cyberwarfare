@@ -1,7 +1,7 @@
 ---
 topic: zeus-and-eden-setup
 status: verified
-last-verified: 2026-11-03
+last-verified: 2026-12-02
 confidence_score: 0.93
 priority: core
 rank: 3
@@ -29,6 +29,8 @@ Mission-maker setup layer for RootCW. Zeus and 3DEN modules are thin editors ove
 - Add Doors, Lights, Vehicle and Custom Device 3DEN modules have an editable area (`canSetArea`) and a Register combo (0 synced, 1 area, 2 both). `Root_fnc_getModuleObjects` returns `[synced, inArea]`; synced trigger areas always count; a module without `objectArea` registers synced objects only. Custom Device area objects are limited to mission-placed objects; default Register is synced.
 - `Root_fnc_logicArea` reads `objectArea`; `Root_fnc_getObjectsInArea` is the area query, `getObjectsInTriggerArea` wraps it.
 - Door start state (-1 CBA setting `ROOT_CYBERWARFARE_DOOR_START_STATE`, 0 unchanged, 1-5 per `DOOR_START_STATES`) is applied by `addDoorsZeusMain` through `Root_fnc_setDoorState`.
+- Add Doors / Add Lights (Zeus dialog, 3DEN `ROOT_CYBERWARFARE_3DEN_DOORS_NAME` / `_LIGHTS_NAME`, API `_customName`) take a display name stored in the registry row (door index 3, light index 2); terminal `devices` and desktop show it, config displayName when empty.
+- Registration feedback goes through `Root_fnc_notifyStaff`: requester if curator/admin, else all curators and admins; never broadcast.
 
 ## decisions
 - Keep module UIs thin and push the real work into server-side functions, so Zeus and 3DEN stay in sync.

@@ -95,6 +95,6 @@ private _validComputers = _linkedComputers select {_x != ""};
 private _availabilityText = [DEVICE_TYPE_POWERGRID, _deviceId, _validComputers, _accessMode, _availableToFutureLaptops] call FUNC(applyDeviceAccess);
 
 // Send feedback to Zeus user
-[format ["Root Cyber Warfare: Power Grid added with ID: %1. %2", _deviceId, _availabilityText]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: Power Grid added with ID: %1. %2", _deviceId, _availabilityText], _execUserId] call FUNC(notifyStaff);
 
 ROOT_CYBERWARFARE_LOG_INFO_1("Power Grid added: %1",_generatorName);

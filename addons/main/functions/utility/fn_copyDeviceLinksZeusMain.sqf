@@ -31,7 +31,7 @@ private _sourceLaptop = objectFromNetId _sourceNetId;
 
 // Validate source
 if (isNull _sourceLaptop) exitWith {
-    [localize "STR_ROOT_CYBERWARFARE_ZEUS_SOURCE_LAPTOP_NOT_FOUND"] remoteExec ["systemChat", _execUserId];
+    [localize "STR_ROOT_CYBERWARFARE_ZEUS_SOURCE_LAPTOP_NOT_FOUND", _execUserId] call FUNC(notifyStaff);
     ROOT_CYBERWARFARE_LOG_ERROR("Source laptop not found");
 };
 
@@ -76,7 +76,7 @@ if (_createNew) then {
     _targetLaptop = objectFromNetId _targetNetId;
 
     if (isNull _targetLaptop) exitWith {
-        [localize "STR_ROOT_CYBERWARFARE_ZEUS_TARGET_LAPTOP_NOT_FOUND"] remoteExec ["systemChat", _execUserId];
+        [localize "STR_ROOT_CYBERWARFARE_ZEUS_TARGET_LAPTOP_NOT_FOUND", _execUserId] call FUNC(notifyStaff);
         ROOT_CYBERWARFARE_LOG_ERROR("Target laptop not found");
     };
 };
@@ -177,4 +177,4 @@ private _sourceName = _sourceLaptop getVariable ["ROOT_CYBERWARFARE_PLATFORM_NAM
 private _targetName = _targetLaptop getVariable ["ROOT_CYBERWARFARE_PLATFORM_NAME", "Target"];
 
 ROOT_CYBERWARFARE_LOG_INFO_2("Copied device links from %1 to %2",_sourceName,_targetName);
-[format [localize "STR_ROOT_CYBERWARFARE_ZEUS_COPY_LINKS_COMPLETE", _devicesModified, _sourceName, _targetName]] remoteExec ["systemChat", _execUserId];
+[format [localize "STR_ROOT_CYBERWARFARE_ZEUS_COPY_LINKS_COMPLETE", _devicesModified, _sourceName, _targetName], _execUserId] call FUNC(notifyStaff);

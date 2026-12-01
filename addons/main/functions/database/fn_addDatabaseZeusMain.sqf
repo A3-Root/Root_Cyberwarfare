@@ -90,4 +90,4 @@ _allDevices set [DEVICE_SLOT(DEVICE_TYPE_DATABASE), _allDatabases];
 missionNamespace setVariable [GVAR_ALL_DEVICES, _allDevices];
 call Root_fnc_syncDeviceData;
 
-[format ["Root Cyber Warfare: File added with ID: %1. %2.", _databaseId, _availabilityText]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: File added with ID: %1. %2.", _databaseId, _availabilityText], _execUserId] call FUNC(notifyStaff);

@@ -14,6 +14,7 @@
  * 4: _allowLocation <BOOLEAN> (Optional) - Show grid location on the laptop, default: true
  * 5: _requestedId <NUMBER> (Optional) - Desired light ID (0 = auto-assign), default: 0
  * 6: _accessMode <NUMBER> (Optional) - ACCESS_MODE_* constant, default: ACCESS_MODE_UNASSIGNED
+ * 7: _customName <STRING> (Optional) - Name shown instead of the config display name, default: ""
  *
  * RADIUS MODE (multiple objects):
  * 0: _centerPosition <ARRAY> - Position array [x, y, z] for search center
@@ -25,6 +26,7 @@
  * 6: _startId <NUMBER> (Optional) - First light ID handed out across the area (0 = auto), default: 0
  * 7: _endId <NUMBER> (Optional) - Last light ID handed out across the area (0 = auto), default: 0
  * 8: _accessMode <NUMBER> (Optional) - ACCESS_MODE_* constant, default: ACCESS_MODE_UNASSIGNED
+ * 9: _customName <STRING> (Optional) - Name given to every registered light, default: ""
  *
  * Return Value:
  * None
@@ -49,6 +51,7 @@ private _requestedId = 0;      // Desired light ID for direct mode (0 = auto)
 private _startId = 0;          // First ID handed out across a radius sweep
 private _endId = 0;            // Last ID handed out across a radius sweep
 private _accessMode = ACCESS_MODE_UNASSIGNED; // How the registered lights may be reached
+private _customName = "";      // Name shown instead of the config display name
 
 private _firstParam = _this select 0;
 
@@ -65,6 +68,7 @@ if (typeName _firstParam == "ARRAY") then {
     _startId = param [6, 0, [0]];
     _endId = param [7, 0, [0]];
     _accessMode = param [8, ACCESS_MODE_UNASSIGNED, [0]];
+    _customName = param [9, "", [""]];
 } else {
     // Direct mode: object passed
     _radiusMode = false;
@@ -75,6 +79,7 @@ if (typeName _firstParam == "ARRAY") then {
     _allowLocation = param [4, true, [false]];
     _requestedId = param [5, 0, [0]];
     _accessMode = param [6, ACCESS_MODE_UNASSIGNED, [0]];
+    _customName = param [7, "", [""]];
 };
 
 if (_execUserId == 0) then {
@@ -107,13 +112,13 @@ if (_radiusMode) exitWith {
             _assignId = _nextId;
             _nextId = _nextId + 1;
         };
-        [_x, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _assignId, _accessMode] call FUNC(addLightsZeusMain);
+        [_x, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _assignId, _accessMode, _customName] call FUNC(addLightsZeusMain);
         _registeredCount = _registeredCount + 1;
     } forEach _lights;
 
     // Send feedback to user
     [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_BULK_SUCCESS", _registeredCount]] remoteExec ["zen_common_fnc_showMessage", _execUserId];
-    [format ["Root Cyber Warfare: Registered %1 light(s) in %2m radius", _registeredCount, _radius]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: Registered %1 light(s) in %2m radius", _registeredCount, _radius], _execUserId] call FUNC(notifyStaff);
 };
 
 // Load device arrays from global storage (direct mode)
@@ -123,6 +128,7 @@ private _allLamps = _allDevices param [DEVICE_SLOT(DEVICE_TYPE_LIGHT), []];
 private _isValidObject = false;
 private _netId = netId _targetObject;
 private _displayName = getText (configOf _targetObject >> "displayName");
+if (_customName != "") then { _displayName = _customName; };
 private _typeofhackable = 2; // DEVICE_TYPE_LIGHT
 private _deviceId = 0;
 
@@ -140,7 +146,7 @@ if (_targetObject isKindOf "Lamps_base_F") then {
 };
 
 if (!_isValidObject) exitWith {
-    [format ["Object (%1) is not a light! Use fn_addDoorsZeus for buildings.", _targetObject]] remoteExec ["systemChat", _execUserId];
+    [format ["Object (%1) is not a light! Use fn_addDoorsZeus for buildings.", _targetObject], _execUserId] call FUNC(notifyStaff);
 };
 
 // Apply the requested reachability: private links, public registration, or nothing at all.
@@ -152,4 +158,4 @@ missionNamespace setVariable [GVAR_ALL_DEVICES, _allDevices];
 call Root_fnc_syncDeviceData;
 _targetObject setVariable ["ROOT_CYBERWARFARE_CONNECTED", true, true];
 
-[format ["Root Cyber Warfare: Light (%2) Added! ID: %1. %3.", _deviceId, _displayName, _availabilityText]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: Light (%2) Added! ID: %1. %3.", _deviceId, _displayName, _availabilityText], _execUserId] call FUNC(notifyStaff);

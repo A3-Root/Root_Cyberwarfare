@@ -127,7 +127,7 @@ if (_radiusMode) exitWith {
 
     // Send feedback to user
     [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_BULK_SUCCESS", _registeredCount]] remoteExec ["zen_common_fnc_showMessage", _execUserId];
-    [format ["Root Cyber Warfare: Registered %1 custom device(s) in %2m radius", _registeredCount, _radius]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: Registered %1 custom device(s) in %2m radius", _registeredCount, _radius], _execUserId] call FUNC(notifyStaff);
 };
 
 // Store activation/deactivation code on the object

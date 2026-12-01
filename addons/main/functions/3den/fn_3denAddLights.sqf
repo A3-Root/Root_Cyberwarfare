@@ -22,6 +22,7 @@ if (!isServer) exitWith {};
 // Get module attributes (convert number to boolean)
 // 3DEN checkbox attributes (typeName BOOL) load as booleans; accept both boolean and legacy numeric storage.
 private _allowLocation = (_logic getVariable ["ROOT_CYBERWARFARE_3DEN_LIGHTS_ALLOWLOCATION", 1]) in [1, true];
+private _customName = _logic getVariable ["ROOT_CYBERWARFARE_3DEN_LIGHTS_NAME", ""];
 
 // Optional fixed IDs. A single light uses the start value; an area hands out Start..End
 // sequentially, falling back to auto-assignment once the range is exhausted or unset.
@@ -89,8 +90,8 @@ private _nextId = _startId;
     };
 
     // Call the lights-specific main function
-    // Parameters: _targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _requestedId
-    [_device, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _assignId, _accessMode] call FUNC(addLightsZeusMain);
+    // Parameters: _targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _accessMode, _customName
+    [_device, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _assignId, _accessMode, _customName] call FUNC(addLightsZeusMain);
 
 } forEach _allDevices;
 

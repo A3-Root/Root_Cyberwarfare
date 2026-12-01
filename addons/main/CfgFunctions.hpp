@@ -195,6 +195,7 @@ class CfgFunctions {
 			class isRegisteredLaptop {};
 			class registerLaptopStation {};
 			class setDeviceAccessMain {};
+			class notifyStaff {};
 			class localSoundBroadcast {};
 			class removePower {};
 			class syncHackermanFs {};

@@ -18,6 +18,7 @@
  * 8: _accessMode <NUMBER> (Optional) - ACCESS_MODE_* constant, default: ACCESS_MODE_UNASSIGNED
  * 9: _startState <NUMBER> (Optional) - Door start state: -1 CBA setting, 0 unchanged, 1 closed, 2 open,
  *    3 locked closed, 4 locked open, 5 unlocked, default: -1
+ * 10: _customName <STRING> (Optional) - Name shown instead of the config display name, default: ""
  *
  * RADIUS MODE (multiple objects):
  * 0: _centerPosition <ARRAY> - Position array [x, y, z] for search center
@@ -31,6 +32,7 @@
  * 8: _endId <NUMBER> (Optional) - Last building ID handed out across the area (0 = auto), default: 0
  * 9: _accessMode <NUMBER> (Optional) - ACCESS_MODE_* constant, default: ACCESS_MODE_UNASSIGNED
  * 10: _startState <NUMBER> (Optional) - Door start state, see direct mode, default: -1
+ * 11: _customName <STRING> (Optional) - Name given to every registered building, default: ""
  *
  * Return Value:
  * None
@@ -58,6 +60,7 @@ private _startId = 0;          // First ID handed out across a radius sweep
 private _endId = 0;            // Last ID handed out across a radius sweep
 private _accessMode = ACCESS_MODE_UNASSIGNED; // How the registered buildings may be reached
 private _startState = -1;      // Door start state index, -1 = CBA setting
+private _customName = "";      // Name shown instead of the config display name
 
 private _firstParam = _this select 0;
 
@@ -77,6 +80,7 @@ if (typeName _firstParam == "ARRAY") then {
     _endId = param [8, 0, [0]];
     _accessMode = param [9, ACCESS_MODE_UNASSIGNED, [0]];
     _startState = param [10, -1, [0]];
+    _customName = param [11, "", [""]];
 } else {
     // Direct mode: object passed
     _radiusMode = false;
@@ -90,6 +94,7 @@ if (typeName _firstParam == "ARRAY") then {
     _doorIdMapInput = param [7, [], [[]]];
     _accessMode = param [8, ACCESS_MODE_UNASSIGNED, [0]];
     _startState = param [9, -1, [0]];
+    _customName = param [10, "", [""]];
 };
 
 if (_execUserId == 0) then {
@@ -126,14 +131,14 @@ if (_radiusMode) exitWith {
                 _assignId = _nextId;
                 _nextId = _nextId + 1;
             };
-            [_building, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _assignId, [], _accessMode, _startState] call FUNC(addDoorsZeusMain);
+            [_building, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _assignId, [], _accessMode, _startState, _customName] call FUNC(addDoorsZeusMain);
             _registeredCount = _registeredCount + 1;
         };
     } forEach _doorObjects;
 
     // Send feedback to user
     [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_BULK_SUCCESS", _registeredCount]] remoteExec ["zen_common_fnc_showMessage", _execUserId];
-    [format ["Root Cyber Warfare: Registered %1 door(s) in %2m radius", _registeredCount, _radius]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: Registered %1 door(s) in %2m radius", _registeredCount, _radius], _execUserId] call FUNC(notifyStaff);
 };
 
 // Load device arrays from global storage (direct mode)
@@ -142,6 +147,7 @@ private _allDoors = _allDevices param [DEVICE_SLOT(DEVICE_TYPE_DOOR), []];
 
 private _isValidObject = false;
 private _displayName = getText (configOf _targetObject >> "displayName");
+if (_customName != "") then { _displayName = _customName; };
 private _typeofhackable = 1; // DEVICE_TYPE_DOOR
 private _deviceId = 0;
 
@@ -194,7 +200,7 @@ if (([_targetObject] call Root_fnc_detectBuildingDoors) isNotEqualTo []) then {
 };
 
 if (!_isValidObject) exitWith {
-    [format ["Object (%1) does not expose any door animations. Use fn_addLightsZeus for lights.", _targetObject]] remoteExec ["systemChat", _execUserId];
+    [format ["Object (%1) does not expose any door animations. Use fn_addLightsZeus for lights.", _targetObject], _execUserId] call FUNC(notifyStaff);
 };
 
 // Apply the requested reachability: private links, public registration, or nothing at all.
@@ -216,4 +222,4 @@ if (_startDoorState isNotEqualTo "") then {
 };
 
 private _unbreachableText = ["", " [UNBREACHABLE]"] select _makeUnbreachable;
-[format ["Root Cyber Warfare: Building (%1) added (ID: %2)! %3.%4", _displayName, _deviceId, _availabilityText, _unbreachableText]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: Building (%1) added (ID: %2)! %3.%4", _displayName, _deviceId, _availabilityText, _unbreachableText], _execUserId] call FUNC(notifyStaff);

@@ -1,5 +1,14 @@
 # Changelog
 
+## Hotfix (v2.1.0.8)
+
+### Added
+- Add Doors and Add Lights take a display name (Zeus field, 3DEN attribute, API parameter), shown in the terminal and desktop.
+- `Root_fnc_notifyStaff`: system chat to Zeus and admins only.
+
+### Changed
+- Registration and module messages show only to Zeus and admins instead of all players.
+
 ## Hotfix (v2.1.0.7)
 
 ### Changed

@@ -67,9 +67,7 @@ private _linkedComputers = _laptops apply { netId _x };
 
         [_linkedComputers, _deviceEntries, _action, 2] call FUNC(setDeviceLinksMain);
 
-        if (serverCommandAvailable "#kick") then {
-            systemChat "[ROOT Cyberwarfare] Link Devices module applied";
-        };
+        ["[ROOT Cyberwarfare] Link Devices module applied", 0] call FUNC(notifyStaff);
     },
     [_linkedComputers, _deviceEntries, _action],
     10

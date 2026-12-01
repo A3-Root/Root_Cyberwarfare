@@ -25,7 +25,7 @@
 params ["_entity", ["_execUserId", 0, [0]], ["_customLaptopName", "", [""]], ["_addCredentials", true, [false]]];
 
 if (isNull _entity) exitWith {
-    [format ["Root Cyber Warfare: Cannot register a null object as a hackable laptop."]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: Cannot register a null object as a hackable laptop."], _execUserId] call FUNC(notifyStaff);
 };
 
 if (_execUserId == 0) then {
@@ -45,9 +45,9 @@ if (_entity getVariable ["ROOT_CYBERWARFARE_HACKABLE_LAPTOP", false]) exitWith {
     private _currentName = _entity getVariable ["ROOT_CYBERWARFARE_PLATFORM_NAME", ""];
     if (_customLaptopName isNotEqualTo _currentName) then {
         _entity setVariable ["ROOT_CYBERWARFARE_PLATFORM_NAME", _customLaptopName, true];
-        [format ["Root Cyber Warfare: Laptop is already registered; renamed to '%1'.", _customLaptopName]] remoteExec ["systemChat", _execUserId];
+        [format ["Root Cyber Warfare: Laptop is already registered; renamed to '%1'.", _customLaptopName], _execUserId] call FUNC(notifyStaff);
     } else {
-        [format ["Root Cyber Warfare: Laptop is already registered as a hackable station ('%1').", _currentName]] remoteExec ["systemChat", _execUserId];
+        [format ["Root Cyber Warfare: Laptop is already registered as a hackable station ('%1').", _currentName], _execUserId] call FUNC(notifyStaff);
     };
 };
 
@@ -66,4 +66,4 @@ if (_addCredentials) then {
     [_entity] call FUNC(seedRubberduckyCredentials);
 };
 
-[format ["Root Cyber Warfare: Laptop registered as a hackable station ('%1').", _customLaptopName]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: Laptop registered as a hackable station ('%1').", _customLaptopName], _execUserId] call FUNC(notifyStaff);

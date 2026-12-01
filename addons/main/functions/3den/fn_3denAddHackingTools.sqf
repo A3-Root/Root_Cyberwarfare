@@ -63,10 +63,8 @@ private _laptops = _syncedObjects select {
 
 		missionNamespace setVariable ["ROOT_CYBERWARFARE_HACK_TOOL_INDEX", _index, true];
 
-		// Notify admins of success
-		if (serverCommandAvailable "#kick") then {
-			systemChat "[ROOT Cyberwarfare] Add Hacking Tools module initialized successfully";
-		};
+		// Notify Zeus and admins
+		["[ROOT Cyberwarfare] Add Hacking Tools module initialized successfully", 0] call FUNC(notifyStaff);
 
 		// Delete the logic module after execution
 		deleteVehicle _logic;

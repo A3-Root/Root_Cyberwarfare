@@ -99,5 +99,5 @@ if (_sysChat) then {
             _identifier
         ];
     };
-    [format ["Root Cyber Warfare: GPS Tracker '%1' added (ID: %2). %3 %4", _trackerName, _deviceId, _availabilityText, _identifierText]] remoteExec ["systemChat", _execUserId];
+    [format ["Root Cyber Warfare: GPS Tracker '%1' added (ID: %2). %3 %4", _trackerName, _deviceId, _availabilityText, _identifierText], _execUserId] call FUNC(notifyStaff);
 };

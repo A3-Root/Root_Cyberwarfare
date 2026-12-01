@@ -130,7 +130,7 @@ params ["_laptops", "_buildings"];
 [_adminLaptop, "/admin/tools", 0, "AdminConsole", "backdoor_"] call Root_fnc_addHackingToolsZeusMain;
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Must be called before registering devices
@@ -171,7 +171,7 @@ params ["_laptops", "_buildings"];
 } forEach [_laptop1, _laptop2, _laptop3];
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Sets `ROOT_CYBERWARFARE_HACKABLE_LAPTOP` and `ROOT_CYBERWARFARE_PLATFORM_NAME` on the object
@@ -220,6 +220,8 @@ params ["_laptops", "_buildings"];
 
 **Parameters (Lights):** identical to Doors but without `_makeUnbreachable` (lights have no breach state).
 
+**Display name:** last parameter `_customName` (doors direct index 10, radius 11; lights direct 7, radius 9). Shown in the terminal and desktop instead of the vanilla name. Full lists: [API Reference](API-Reference).
+
 **Examples:**
 ```sqf
 // Public building (all laptops)
@@ -239,6 +241,9 @@ params ["_laptops", "_buildings"];
 // Radius mode - register every building's doors within 500m of a marker
 [getMarkerPos "baseMarker", 500, 0, [], true, false] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
 
+// Building labelled "Waste Facility"
+[_cementWorks, 0, [], true, false, true, 0, [], 2, -1, "Waste Facility"] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
+
 // Light registration
 [_streetLamp1, 0, [], true] remoteExec ["Root_fnc_addLightsZeusMain", 2];
 
@@ -250,7 +255,7 @@ params ["_laptops", "_buildings"];
 - **Buildings**: All doors are automatically detected and registered
 - **Lights**: Single light device registered per lamp
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Automatically generates unique 4-digit device ID (1000-9999)
@@ -345,7 +350,7 @@ params ["_laptops", "_buildings"];
 // Limits: Fuel 10-90%, Speed -40 to 40 km/h, Lights max 10 toggles/5s cooldown, Engine max 5 toggles/3s cooldown
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Function auto-detects drone vs vehicle based on parameter count (4 vs 24)
@@ -457,7 +462,7 @@ _this = [_deviceObject, "activate"|"deactivate"]
 ] remoteExec ["Root_fnc_addCustomDeviceZeusMain", 2];
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Code executes in scheduled environment (can use `sleep`, `waitUntil`, etc.)
@@ -559,7 +564,7 @@ _content = _content + "Convoy Charlie: 1600 hrs - Coastal Road";
 ] remoteExec ["Root_fnc_addDatabaseZeusMain", 2];
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Download time is real seconds
@@ -706,7 +711,7 @@ _ownersSelection = [[sides], [groups], [players]]
 } forEach [_target1, _target2, _target3];
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Marker colors configured via CBA settings (see [Configuration](Configuration))
@@ -804,7 +809,7 @@ _ownersSelection = [[sides], [groups], [players]]
 } forEach [_gen1, _gen2, _gen3];
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Controls all lights (class `Lamps_base_F`) within radius
@@ -849,7 +854,7 @@ if (playerSide == west) then {
 };
 ```
 
-**Returns:** None (feedback message sent to execUserId)
+**Returns:** None (feedback message to Zeus and admins via `Root_fnc_notifyStaff`)
 
 **Notes:**
 - Only copies **private link access**, not backdoor or public access

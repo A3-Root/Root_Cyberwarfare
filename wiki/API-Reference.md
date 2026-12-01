@@ -80,12 +80,12 @@ Registers building doors as hackable. Supports direct mode (single building) and
 
 **Syntax (direct mode):**
 ```sqf
-[_targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
+[_targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState, _customName] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
 ```
 
 **Syntax (radius mode):**
 ```sqf
-[_centerPosition, _radius, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _startId, _endId, _accessMode, _startState] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
+[_centerPosition, _radius, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _startId, _endId, _accessMode, _startState, _customName] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
 ```
 
 **Parameters (direct mode):**
@@ -102,8 +102,9 @@ Registers building doors as hackable. Supports direct mode (single building) and
 | 7 | _doorIdMap | ARRAY | [] | Per-door IDs `[[realDoor, customId], ...]` |
 | 8 | _accessMode | NUMBER | 0 | ACCESS_MODE_* constant |
 | 9 | _startState | NUMBER | -1 | Door start state: -1 CBA setting, 0 unchanged, 1 closed, 2 open, 3 locked closed, 4 locked open, 5 unlocked |
+| 10 | _customName | STRING | "" | Name shown in terminal and desktop, "" = config name |
 
-Radius mode: `_startState` is index 10.
+Radius mode: `_startState` is index 10, `_customName` index 11.
 
 **Return Value:** None
 
@@ -121,12 +122,12 @@ Registers lights as hackable. Supports direct mode (single lamp) and radius mode
 
 **Syntax (direct mode):**
 ```sqf
-[_targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops] remoteExec ["Root_fnc_addLightsZeusMain", 2];
+[_targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _accessMode, _customName] remoteExec ["Root_fnc_addLightsZeusMain", 2];
 ```
 
 **Syntax (radius mode):**
 ```sqf
-[_centerPosition, _radius, _execUserId, _linkedComputers, _availableToFutureLaptops] remoteExec ["Root_fnc_addLightsZeusMain", 2];
+[_centerPosition, _radius, _execUserId, _linkedComputers, _availableToFutureLaptops, _allowLocation, _startId, _endId, _accessMode, _customName] remoteExec ["Root_fnc_addLightsZeusMain", 2];
 ```
 
 **Parameters (direct mode):**
@@ -137,6 +138,12 @@ Registers lights as hackable. Supports direct mode (single lamp) and radius mode
 | 1 | _execUserId | NUMBER | 0 | User ID for feedback |
 | 2 | _linkedComputers | ARRAY | [] | Array of computer netIds (strings) |
 | 3 | _availableToFutureLaptops | BOOLEAN | false | Auto-grant access to future laptops |
+| 4 | _allowLocation | BOOLEAN | true | Show grid location on the laptop |
+| 5 | _requestedId | NUMBER | 0 | Light ID, 0 = auto |
+| 6 | _accessMode | NUMBER | 0 | ACCESS_MODE_* constant |
+| 7 | _customName | STRING | "" | Name shown in terminal and desktop, "" = config name |
+
+Radius mode: `_customName` is index 9.
 
 **Return Value:** None
 
@@ -144,6 +151,22 @@ Registers lights as hackable. Supports direct mode (single lamp) and radius mode
 ```sqf
 [_lamp1, 0, [], true] remoteExec ["Root_fnc_addLightsZeusMain", 2];
 ```
+
+---
+
+### Root_fnc_notifyStaff
+
+Shows a system chat message to Zeus and admins only. Sends to the requester when it is a curator or admin, else to every curator and admin. Registration feedback of all `*ZeusMain` functions uses it.
+
+**Syntax:**
+```sqf
+[_message, _requester] call Root_fnc_notifyStaff;
+```
+
+| Index | Name | Type | Default | Description |
+|-------|------|------|---------|-------------|
+| 0 | _message | STRING | - | Message text |
+| 1 | _requester | NUMBER | 0 | Owner ID of the requesting machine, 0 = none |
 
 ---
 

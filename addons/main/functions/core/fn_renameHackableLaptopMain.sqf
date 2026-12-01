@@ -28,11 +28,11 @@ if (_execUserId == 0) then {
 };
 
 if (isNull _entity) exitWith {
-    ["Root Cyber Warfare: Cannot rename a null object."] remoteExec ["systemChat", _execUserId];
+    ["Root Cyber Warfare: Cannot rename a null object.", _execUserId] call FUNC(notifyStaff);
 };
 
 if !(_entity getVariable ["ROOT_CYBERWARFARE_HACKABLE_LAPTOP", false]) exitWith {
-    ["Root Cyber Warfare: This laptop is not registered as a hackable station."] remoteExec ["systemChat", _execUserId];
+    ["Root Cyber Warfare: This laptop is not registered as a hackable station.", _execUserId] call FUNC(notifyStaff);
 };
 
 // An empty name would leave the laptop unlabelled in the link dialogs, so fall back to the class
@@ -43,4 +43,4 @@ if (_newName isEqualTo "") then {
 
 _entity setVariable ["ROOT_CYBERWARFARE_PLATFORM_NAME", _newName, true];
 
-[format ["Root Cyber Warfare: Laptop renamed to '%1'.", _newName]] remoteExec ["systemChat", _execUserId];
+[format ["Root Cyber Warfare: Laptop renamed to '%1'.", _newName], _execUserId] call FUNC(notifyStaff);

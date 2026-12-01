@@ -168,6 +168,7 @@ PREP(hasHackingToolsAvailable);
 PREP(isRegisteredLaptop);
 PREP(registerLaptopStation);
 PREP(setDeviceAccessMain);
+PREP(notifyStaff);
 PREP(localSoundBroadcast);
 PREP(removePower);
 PREP(syncHackermanFs);

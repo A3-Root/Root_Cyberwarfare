@@ -57,9 +57,7 @@ private _laptops = _syncedObjects select {
 
         missionNamespace setVariable ["ROOT_CYBERWARFARE_HACK_TOOL_INDEX", _index, true];
 
-        if (serverCommandAvailable "#kick") then {
-            systemChat "[ROOT Cyberwarfare] Register Hackable Laptop module initialized successfully";
-        };
+        ["[ROOT Cyberwarfare] Register Hackable Laptop module initialized successfully", 0] call FUNC(notifyStaff);
 
         deleteVehicle _logic;
     },

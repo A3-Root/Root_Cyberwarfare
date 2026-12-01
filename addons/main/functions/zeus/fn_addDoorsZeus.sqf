@@ -92,6 +92,7 @@ if (_useRadiusMode) then {
     _dialogControls pushBack ["TOOLBOX:YESNO", [(localize "STR_ROOT_CYBERWARFARE_UI_MAKE_UNBREACHABLE"), (localize "STR_ROOT_CYBERWARFARE_UI_PREVENT_DOOR_BREACHING_BY_ACE_EXPLOSIVES_FOR_ALL_BUILDINGS_WITH_DOORS_IN")], false];
 };
 
+_dialogControls pushBack ["EDIT", [localize "STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME", localize "STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_DESC"], [["", getText (configOf _targetObject >> "displayName")] select !_useRadiusMode]];
 _dialogControls pushBack ["COMBO", [localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_DESC"], [
     [ACCESS_MODE_UNASSIGNED, ACCESS_MODE_LINKED, ACCESS_MODE_PUBLIC],
     [localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_UNASSIGNED", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_LINKED", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_PUBLIC"],
@@ -163,6 +164,9 @@ if (_useRadiusMode) then {
             _resultIndex = _resultIndex + 1;
         };
 
+        private _customName = _results select _resultIndex;
+        _resultIndex = _resultIndex + 1;
+
         // Extract the access mode, then the availability setting that refines the linked mode
         private _accessMode = _results select _resultIndex;
         _resultIndex = _resultIndex + 1;
@@ -213,10 +217,10 @@ if (_useRadiusMode) then {
         // Handle radius mode or direct mode
         if (_useRadiusMode) then {
             // Radius mode: Use captured position (logic is already deleted)
-            [_logicPosition, _radius, _execUserId, _selectedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _rangeEndId, _accessMode, _startState] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
+            [_logicPosition, _radius, _execUserId, _selectedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _rangeEndId, _accessMode, _startState, _customName] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
         } else {
             // Direct mode: Register single object
-            [_targetObject, _execUserId, _selectedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
+            [_targetObject, _execUserId, _selectedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState, _customName] remoteExec ["Root_fnc_addDoorsZeusMain", 2];
             [(localize "STR_ROOT_CYBERWARFARE_UI_HACKABLE_DOORS_ADDED")] call zen_common_fnc_showMessage;
         };
 

@@ -24,6 +24,7 @@ if (!isServer) exitWith {};
 private _makeUnbreachable = (_logic getVariable ["ROOT_CYBERWARFARE_3DEN_DOORS_UNBREACHABLE", 0]) in [1, true];
 private _allowLocation = (_logic getVariable ["ROOT_CYBERWARFARE_3DEN_DOORS_ALLOWLOCATION", 1]) in [1, true];
 private _startState = _logic getVariable ["ROOT_CYBERWARFARE_3DEN_DOORS_STARTSTATE", -1];
+private _customName = _logic getVariable ["ROOT_CYBERWARFARE_3DEN_DOORS_NAME", ""];
 
 // Optional fixed building IDs. A single building uses the start value; an area hands out
 // Start..End sequentially, falling back to auto-assignment once the range is exhausted or unset.
@@ -107,8 +108,8 @@ private _nextId = _startId;
     };
 
     // Call the doors-specific main function
-    // Parameters: _targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState
-    [_device, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _assignId, _doorIdMap, _accessMode, _startState] call FUNC(addDoorsZeusMain);
+    // Parameters: _targetObject, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _requestedId, _doorIdMap, _accessMode, _startState, _customName
+    [_device, _execUserId, _linkedComputers, _availableToFutureLaptops, _makeUnbreachable, _allowLocation, _assignId, _doorIdMap, _accessMode, _startState, _customName] call FUNC(addDoorsZeusMain);
 
 } forEach _allDevices;
 

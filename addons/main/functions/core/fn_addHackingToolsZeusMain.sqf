@@ -27,7 +27,7 @@ params ["_entity", ["_path", "/rubberducky/tools", [""]], ["_execUserId", 0, [0]
 
 // Validate _path is a string
 if (_path isEqualTypeAny [objNull, []]) exitWith {
-    [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_INVALID_PATH_TYPE", typeName _path]] remoteExec ["systemChat", _execUserId];
+    [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_INVALID_PATH_TYPE", typeName _path], _execUserId] call FUNC(notifyStaff);
 };
 
 // Ensure _path is a string
@@ -631,5 +631,5 @@ _content = "
 [_entity, _hackssh, _content, true, "root", [[true, true, true], [true, true, true]], false, "caesar", "1"] call _writeFile;
 
 if (!_silent) then {
-    [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_HACKING_TOOLS_ADDED", _result]] remoteExec ["systemChat", _execUserId];
+    [format [localize "STR_ROOT_CYBERWARFARE_ZEUS_HACKING_TOOLS_ADDED", _result], _execUserId] call FUNC(notifyStaff);
 };

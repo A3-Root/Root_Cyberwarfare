@@ -92,7 +92,7 @@ ROOT_CYBERWARFARE_GUI_DESCRIBE = {
 				// Per-door custom IDs assigned by the mission maker; the id sent back for a per-door
 				// action is the custom one, resolved to the engine number server-side.
 				private _doorIdMap = _x param [5, []];
-				_label = [_obj, format [(localize "STR_ROOT_CYBERWARFARE_UI_BUILDING_1"), _id]] call _displayName;
+				_label = [_obj, _x param [3, ""], format [(localize "STR_ROOT_CYBERWARFARE_UI_BUILDING_1"), _id]] call _labelOr;
 				if (!isNull _obj) then {
 					// Actions in display order: [state, label]; cost = doors the state changes x door cost.
 					private _doorActs = [
@@ -134,7 +134,7 @@ ROOT_CYBERWARFARE_GUI_DESCRIBE = {
 				};
 			};
 			case DEVICE_TYPE_LIGHT: {
-				_label = [_obj, format [(localize "STR_ROOT_CYBERWARFARE_UI_LIGHT_1"), _id]] call _displayName;
+				_label = [_obj, _x param [2, ""], format [(localize "STR_ROOT_CYBERWARFARE_UI_LIGHT_1"), _id]] call _labelOr;
 				if (!isNull _obj) then {
 					if (alive _obj) then { _status = [(localize "STR_ROOT_CYBERWARFARE_UI_OFF"), (localize "STR_ROOT_CYBERWARFARE_UI_ON")] select (_obj getVariable ["ROOT_CYBERWARFARE_LIGHT_ON", true]); }
 					else { _status = (localize "STR_ROOT_CYBERWARFARE_UI_DISABLED"); };

@@ -133,7 +133,8 @@ if (_type in ["doors", "all", "a"]) then {
                 if (_currentBuildingId == _buildingIdNum) exitWith {
                     _foundBuilding = true;
                     private _building = objectFromNetId (_x select 1);
-                    private _buildingDisplayName = getText (configOf _building >> "displayName");
+                    private _buildingDisplayName = _x param [3, ""];
+                    if (_buildingDisplayName isEqualTo "") then { _buildingDisplayName = getText (configOf _building >> "displayName"); };
                     private _mapGridPos = [_building] call FUNC(gridLabel);
                     private _doorsOfBuilding = _x select 2;
                     private _doorIdMap = _x param [5, []];
@@ -175,7 +176,8 @@ if (_type in ["doors", "all", "a"]) then {
             {
                 private _buildingId = _x select 0;
                 private _building = objectFromNetId (_x select 1);
-                private _buildingDisplayName = getText (configOf _building >> "displayName");
+                private _buildingDisplayName = _x param [3, ""];
+                if (_buildingDisplayName isEqualTo "") then { _buildingDisplayName = getText (configOf _building >> "displayName"); };
                 private _mapGridPos = [_building] call FUNC(gridLabel);
                 private _doorsOfBuilding = _x select 2;
 
@@ -216,7 +218,8 @@ if (_type in ["lights", "all", "a"]) then {
                 if (_currentLightId == _lightIdNum) exitWith {
                     _foundLight = true;
                     private _light = objectFromNetId (_x select 1);
-                    private _lightDisplayName = getText (configOf _light >> "displayName");
+                    private _lightDisplayName = _x param [2, ""];
+                    if (_lightDisplayName isEqualTo "") then { _lightDisplayName = getText (configOf _light >> "displayName"); };
                     private _mapGridPos = [_light] call FUNC(gridLabel);
                     private _currentState = lightIsOn _light;
                     private _currentStateStringColor = "#8ce10b"; // GREEN for ON
@@ -244,7 +247,8 @@ if (_type in ["lights", "all", "a"]) then {
             {
                 private _lightId = _x select 0;
                 private _light = objectFromNetId (_x select 1);
-                private _lightDisplayName = getText (configOf _light >> "displayName");
+                private _lightDisplayName = _x param [2, ""];
+                if (_lightDisplayName isEqualTo "") then { _lightDisplayName = getText (configOf _light >> "displayName"); };
                 private _mapGridPos = [_light] call FUNC(gridLabel);
                 private _currentState = lightIsOn _light;
                 private _currentStateStringColor = "#8ce10b"; // GREEN for ON

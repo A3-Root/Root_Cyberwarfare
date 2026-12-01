@@ -71,7 +71,7 @@ private _validEntries = _deviceEntries select {
 if (_validEntries isEqualTo []) exitWith {
     DEBUG_LOG("setDeviceLinksMain: No valid device entries supplied");
     if (_execUserId > 0) then {
-        [localize "STR_ROOT_CYBERWARFARE_LINKS_NO_DEVICES"] remoteExec ["systemChat", _execUserId];
+        [localize "STR_ROOT_CYBERWARFARE_LINKS_NO_DEVICES", _execUserId] call FUNC(notifyStaff);
     };
     0
 };
@@ -158,7 +158,7 @@ call FUNC(syncDeviceData);
 DEBUG_LOG_2("setDeviceLinksMain: action %1 applied to %2 device(s)",_action,_changed);
 
 if (_execUserId > 0) then {
-    [format [localize "STR_ROOT_CYBERWARFARE_LINKS_UPDATED", _changed]] remoteExec ["systemChat", _execUserId];
+    [format [localize "STR_ROOT_CYBERWARFARE_LINKS_UPDATED", _changed], _execUserId] call FUNC(notifyStaff);
 };
 
 _changed

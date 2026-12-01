@@ -69,6 +69,7 @@ if (_useRadiusMode) then {
     _dialogControls pushBack ["SLIDER:RADIUS", [localize "STR_ROOT_CYBERWARFARE_ZEUS_BULK_RADIUS", localize "STR_ROOT_CYBERWARFARE_ZEUS_BULK_RADIUS_DESC"], [10, 3000, 1000, 0, _logicPosition, [7,120,32,1]]];
 };
 
+_dialogControls pushBack ["EDIT", [localize "STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME", localize "STR_ROOT_CYBERWARFARE_UI_DISPLAY_NAME_DESC"], [["", getText (configOf _targetObject >> "displayName")] select !_useRadiusMode]];
 _dialogControls pushBack ["COMBO", [localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_DESC"], [
     [ACCESS_MODE_UNASSIGNED, ACCESS_MODE_LINKED, ACCESS_MODE_PUBLIC],
     [localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_UNASSIGNED", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_LINKED", localize "STR_ROOT_CYBERWARFARE_ACCESS_MODE_PUBLIC"],
@@ -108,6 +109,9 @@ if (_useRadiusMode) then {
             _resultIndex = _resultIndex + 1;
         };
 
+        private _customName = _results select _resultIndex;
+        _resultIndex = _resultIndex + 1;
+
         // Extract the access mode, then the availability setting that refines the linked mode
         private _accessMode = _results select _resultIndex;
         _resultIndex = _resultIndex + 1;
@@ -143,10 +147,10 @@ if (_useRadiusMode) then {
         // Handle radius mode or direct mode
         if (_useRadiusMode) then {
             // Radius mode: Use captured position (logic is already deleted)
-            [_logicPosition, _radius, _execUserId, _selectedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _rangeEndId, _accessMode] remoteExec ["Root_fnc_addLightsZeusMain", 2];
+            [_logicPosition, _radius, _execUserId, _selectedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _rangeEndId, _accessMode, _customName] remoteExec ["Root_fnc_addLightsZeusMain", 2];
         } else {
             // Direct mode: Register single object
-            [_targetObject, _execUserId, _selectedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _accessMode] remoteExec ["Root_fnc_addLightsZeusMain", 2];
+            [_targetObject, _execUserId, _selectedComputers, _availableToFutureLaptops, _allowLocation, _requestedId, _accessMode, _customName] remoteExec ["Root_fnc_addLightsZeusMain", 2];
             [(localize "STR_ROOT_CYBERWARFARE_UI_HACKABLE_LIGHT_ADDED")] call zen_common_fnc_showMessage;
         };
 
